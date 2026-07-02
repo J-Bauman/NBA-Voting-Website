@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NBA Team of the Season - About</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-container"></div>
+    <div style="padding: 20px; max-width: 800px; margin: 0;">
+        <h2>Project Purpose</h2>
+        <p>To allow users to vote for their top 5 NBA players of the season by position and view live statistics.</p>
+
+        <h2>How It Is Built</h2>
+        <table border="1" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <thead>
+                <tr>
+                    <th style="padding: 10px; text-align: center;">Part</th>
+                    <th style="padding: 10px; text-align: center;">What It Does</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">HTML Pages</td>
+                    <td style="padding: 10px;">Provide the core content and structure for the Home, Quiz, Results, and About pages.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">CSS File</td>
+                    <td style="padding: 10px;">Maintains a clean, consistent visual layout across the site without complex styling.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">JavaScript File</td>
+                    <td style="padding: 10px;">Handles basic frontend operations, client-side dynamic validation, and API fetch calls.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">C# File</td>
+                    <td style="padding: 10px;">Serves the static files, tracks user votes, and returns aggregated voting data to the browser.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>HTML Elements Used</h2>
+        <table border="1" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <thead>
+                <tr>
+                    <th style="padding: 10px; text-align: center;">Element</th>
+                    <th style="padding: 10px; text-align: center;">Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;</td>
+                    <td style="padding: 10px;">Page headers and distinct section titles.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;p&gt;</td>
+                    <td style="padding: 10px;">Main text bodies, descriptions, and user notes.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;a&gt;</td>
+                    <td style="padding: 10px;">Navigation menu hyperlinks and internal page references.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;img&gt;</td>
+                    <td style="padding: 10px;">Illustrative basketball and team logos on the home page.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;table&gt;</td>
+                    <td style="padding: 10px;">Structuring project technical specifications and data overviews.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td>
+                    <td style="padding: 10px;">Displaying the quick guide steps and feature bullet points.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; font-weight: bold;">&lt;div&gt;</td>
+                    <td style="padding: 10px;">Common containers used to structure layout sections across all pages.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Why It Is Simple</h2>
+        <p>
+            The source code purposefully avoids redundant libraries so you can focus entirely on
+            core fundamentals: page layout, clean styling, simple JavaScript DOM manipulation, and fundamental server logic.
+            The learning curve for the C# .NET Minimal API backend is highly accessible.
+            Server routing is defined in a single file using straightforward commands like <code>app.MapGet</code> and <code>app.MapPost</code>, while the framework handles the rest.
+        </p>
+        <hr style="border: 1px black; margin: 20px 0;">
+        <h2>What JavaScript Does</h2>
+        <ul>
+            <li>Displays the precise local connection date and time on the home screen.</li>
+            <li>Dynamically highlights the active menu link based on the browser's current URL.</li>
+            <li>Validates that exactly one player is chosen for each of the 5 positions before allowing quiz submission.</li>
+            <li>Fetches real-time voting data from the server and dynamically prints percentages on the results screen.</li>
+        </ul>
+
+        <h2>Server-Side Implementation</h2>
+        <p>The C# backend system utilizes .NET Minimal API, exposing one GET route and one POST route:</p>
+        <ul>
+            <li><strong>GET /api/results</strong> - Reads and returns the current total vote counts stored on the server for each player so the client can display them.</li>
+            <li><strong>POST /api/vote</strong> - Accepts the submitted user selections from the quiz form, verifies accuracy, increments the vote values, and sends a confirmation back.</li>
+        </ul>
+
+    </div>
+    <div id="footer-container"></div>
+    <script src="navbar.js"></script>
+</body>
+</html>
